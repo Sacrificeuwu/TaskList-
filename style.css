@@ -1,3 +1,5 @@
+
+
 .myApp {
 	margin-left: 30%;
 	position: relative;
@@ -42,14 +44,14 @@
 .task--button {
 	margin-right: 10px;
 }
-.agree {
+.done {
 	border: 1px solid;
 	border-radius: 3px;
 	background-color: aquamarine;
 	width: 35px;
 	height: 35px;
 }
-.disagree {
+.delete {
 	width: 35px;
 	height: 35px;
 	border: 1px solid;
@@ -85,4 +87,11 @@
 	width: 200px;
 	height: 30px;
 	margin-top: 30px;
+}
+
+.none {
+	display: none;
+}
+.antiText {
+	text-decoration: line-through;
 }
