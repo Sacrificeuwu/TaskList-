@@ -1,0 +1,88 @@
+.myApp {
+	margin-left: 30%;
+	position: relative;
+}
+
+.main--title {
+	font-size: 50px;
+}
+.subtitle {
+	font-size: 30px;
+	font-weight: 300;
+}
+.task--list{
+	padding-left: 0px;
+}
+.do--output {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 1000px;
+	background-color: rgb(255, 255, 228);
+	height: 200px;
+	border-radius: 10px;
+	border: 2px solid;
+}
+.text {
+	font-size: 30px;
+}
+.do--task {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-radius: 10px;
+	border: 2px solid;
+	height: auto;
+	width: 1000px;
+}
+.name--task {
+	font-size: 20px;
+	margin-left: 10px;
+}
+.task--button {
+	margin-right: 10px;
+}
+.agree {
+	border: 1px solid;
+	border-radius: 3px;
+	background-color: aquamarine;
+	width: 35px;
+	height: 35px;
+}
+.disagree {
+	width: 35px;
+	height: 35px;
+	border: 1px solid;
+	border-radius: 3px;
+	background-color: rgb(252, 186, 186);
+}
+.user--input {
+	width: 1000px;
+	height: 300px;
+	margin-top: 20px;
+	border: 1px solid;
+}
+.user--input p {
+	margin: 10px;
+}
+.input--header {
+	padding: 5px;
+	font-size: 30px;
+	height: 50px;
+	width: 988px;
+	background-color: rgb(180, 223, 223);
+	border: 1px solid;
+}
+.input--main {
+	margin: 40px;
+	display: inline-block;
+}
+.input {
+	width: 100%;
+	height: 40px;
+}
+.active {
+	width: 200px;
+	height: 30px;
+	margin-top: 30px;
+}
