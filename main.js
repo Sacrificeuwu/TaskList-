@@ -3,13 +3,22 @@ const formInput = document.querySelector('.input')
 const taskList = document.querySelector('.task--list')
 const emptyList = document.querySelector('.do--output')
 
+let tasks = [];
+CheckEmptyMass ()
+
 form.addEventListener('submit', function (event){
   event.preventDefault()
 	let textForm = formInput.value
 
+	let newTasks = {
+		id: Date.now(),
+		name: textForm,
+		done: false,
+	}
+	let cssClass = newTasks.done ? "do--task antiText" : "do--task"
 
-	let formHTML = `<li class="do--task">
-						<p class="name--task">${textForm}</p>
+	let formHTML = `<li id = "${newTasks.id}" class="${cssClass}">
+						<p class="name--task">${newTasks.name}</p>
 						<div class="task--button">
 							<button class="done" data-action = "done"></button>
 							<button class="delete" data-action = "delete"></button>
@@ -17,22 +26,62 @@ form.addEventListener('submit', function (event){
 					</li>`
 	taskList.insertAdjacentHTML('beforeend', formHTML)
 
+	tasks.push(newTasks)
+
   formInput.value = ""
   formInput.focus()
 
-  if(taskList.children.length > 1) {
-	emptyList.classList.add('none')
-  }
+  CheckEmptyMass ()
 })
 
 taskList.addEventListener('click', (event)=> {
-	if (event.target.dataset.action === 'delete') {
-		const perentLi = event.target.closest ("li");
-		perentLi.remove();
+	if (event.target.dataset.action == 'delete') {
+		const parentLi = event.target.closest("li");
+		console.log(parentLi)
+		const id = Number(parentLi.id)
+
+		const index = tasks.findIndex ((task) => {
+			if (task.id == id) {
+				return true
+			}
+		})
+
+		tasks.splice(index,1)
+		parentLi.remove();
 	}
 	if (event.target.dataset.action === 'done') {
 		const parentLi = event.target.closest('li')
 		const liText = parentLi.querySelector('.name--task')
+
+		const id = Number(parentLi.id)
+
+		const index = tasks.findIndex ((task) => {
+			if (task.id == id) {
+				return true
+			}
+		})
+
+		if (tasks[index].done == true) {
+			tasks[index].done = false
+		} else {
+			tasks[index].done = true
+		}
+
 		liText.classList.toggle('antiText')
 	}
+	CheckEmptyMass ()
 })
+
+function CheckEmptyMass () {
+	if (tasks.length === 0) {
+		emptyListHTML = `<li class = "do--output">
+						<div class="">
+							<p class="text">Дел нет, можно отдОхнуть</p>
+						</div>
+					</li>`
+		taskList.insertAdjacentHTML('afterbegin', emptyListHTML)
+	} else {
+		const emptyListEl = document.querySelector('.do--output')
+		emptyListEl ? emptyListEl.remove() : null;
+	}
+} 
