@@ -4,6 +4,25 @@ const taskList = document.querySelector('.task--list')
 const emptyList = document.querySelector('.do--output')
 
 let tasks = [];
+
+if (localStorage.getItem('tasks')) {
+	tasks = JSON.parse(localStorage.getItem('tasks'))
+}
+
+tasks.forEach(element => {
+	let cssClass = element.done ? 'do--task antiText' : 'do--task'
+
+	let formHTML = `<li id = "${element.id}" class="${cssClass}">
+						<p class="name--task">${element.name}</p>
+						<div class="task--button">
+							<button class="done" data-action = "done"></button>
+							<button class="delete" data-action = "delete"></button>
+						</div>
+					</li>`
+	taskList.insertAdjacentHTML('beforeend', formHTML)
+});
+
+
 CheckEmptyMass ()
 
 form.addEventListener('submit', function (event){
@@ -27,7 +46,7 @@ form.addEventListener('submit', function (event){
 	taskList.insertAdjacentHTML('beforeend', formHTML)
 
 	tasks.push(newTasks)
-
+	saveLocal()
   formInput.value = ""
   formInput.focus()
 
@@ -47,6 +66,7 @@ taskList.addEventListener('click', (event)=> {
 		})
 
 		tasks.splice(index,1)
+		saveLocal()
 		parentLi.remove();
 	}
 	if (event.target.dataset.action === 'done') {
@@ -66,7 +86,7 @@ taskList.addEventListener('click', (event)=> {
 		} else {
 			tasks[index].done = true
 		}
-
+		saveLocal()
 		liText.classList.toggle('antiText')
 	}
 	CheckEmptyMass ()
@@ -85,3 +105,6 @@ function CheckEmptyMass () {
 		emptyListEl ? emptyListEl.remove() : null;
 	}
 } 
+function saveLocal () {
+	localStorage.setItem('tasks', JSON.stringify(tasks))
+}
